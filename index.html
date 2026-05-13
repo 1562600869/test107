@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片批量处理工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ 图片批量处理工具</h1>
+            <p class="subtitle">纯浏览器端 · 无需后端 · 安全快速</p>
+        </header>
+
+        <section class="upload-section">
+            <div id="dropArea" class="drop-area">
+                <div class="drop-icon">📁</div>
+                <p>拖拽图片到此处或</p>
+                <label for="fileInput" class="browse-btn">选择图片</label>
+                <input type="file" id="fileInput" multiple accept="image/*">
+                <p class="hint">支持 JPEG、PNG、WebP 格式，最多 20 张</p>
+            </div>
+        </section>
+
+        <section class="options-section">
+            <h2>⚙️ 处理选项</h2>
+            <div class="options-grid">
+                <div class="option-group">
+                    <label>目标格式</label>
+                    <select id="formatSelect">
+                        <option value="image/jpeg">JPEG</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label>压缩质量 (1-100)</label>
+                    <input type="range" id="qualityRange" min="1" max="100" value="80">
+                    <span id="qualityValue">80</span>
+                </div>
+                <div class="option-group">
+                    <label>最大宽度 (px)</label>
+                    <input type="number" id="maxWidth" min="0" value="0" placeholder="0 为不限制">
+                </div>
+                <div class="option-group">
+                    <label>最大高度 (px)</label>
+                    <input type="number" id="maxHeight" min="0" value="0" placeholder="0 为不限制">
+                </div>
+            </div>
+        </section>
+
+        <section class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-overview">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="completedCount">0</span> / <span id="totalCount">0</span> 已完成
+                </div>
+                <div class="total-compression">
+                    总压缩率: <span id="totalCompression">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="images-section" id="imagesSection" style="display: none;">
+            <div class="section-header">
+                <h2>📋 图片列表</h2>
+                <div class="action-buttons">
+                    <button id="processBtn" class="btn primary">开始处理</button>
+                    <button id="downloadAllBtn" class="btn secondary" disabled>全部下载</button>
+                    <button id="clearBtn" class="btn danger">清空列表</button>
+                </div>
+            </div>
+            <div id="imageList" class="image-list"></div>
+        </section>
+    </div>
+
+    <script src="zip.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
